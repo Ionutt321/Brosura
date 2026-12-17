@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheoConstruct — Catalog Produse A4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       PRINT & A4 PAGE ARCHITECTURE
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0F1115;
+      color: #181A1F;
+    }
+
+    .font-chakra {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    .font-jakarta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Exact A4 Sheet */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      margin: 24px auto;
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .a4-page.dark-page {
+      background-color: #181A1F;
+      color: #FFFFFF;
+    }
+
+    /* Faded & Blurred Architectural Background Layer */
+    .bg-photo-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%) contrast(1.1) blur(1.5px);
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-photo-cover {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(85%) contrast(1.08) blur(1px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-grid-light {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(24, 26, 31, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 26, 31, 0.04) 1px, transparent 1px);
+      background-size: 10mm 10mm;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-grid-dark {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 12mm 12mm;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 13mm 14mm 8mm 14mm;
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 2;
+      padding: 3.5mm 14mm 5mm 14mm;
+      border-top: 1px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #6B7280;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .dark-page .page-footer {
+      border-top: 1px solid #2E323B;
+      color: #9CA3AF;
+      background: rgba(24, 26, 31, 0.95);
+    }
+
+    /* Responsive scaling on small screens */
+    @media screen and (max-width: 850px) {
+      .pages-wrapper {
+        padding: 12px 8px 40px 8px;
+        overflow-x: auto;
+      }
+      .a4-page {
+        margin: 12px auto;
+      }
+    }
+
+    /* Strict Print Rules */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .pages-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .a4-page {
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       FLOATING CONTROL BAR (Hidden on Print / PDF Export)
+       ========================================================================= -->
+  <header class="no-print sticky top-0 z-50 bg-[#181A1F]/95 backdrop-blur-md border-b border-[#2E323B] text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Quick Page Nav -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="flex items-center gap-2 pr-3 border-r border-[#2E323B]">
+          <span class="w-2.5 h-2.5 bg-[#FF5A00] inline-block"></span>
+          <span class="font-chakra font-bold text-sm tracking-wider uppercase">
+            Theo<span class="text-[#FF5A00]">Construct</span> <span class="text-zinc-400 font-normal text-xs ml-1">A4 PDF</span>
+          </span>
+        </div>
+
+        <nav class="flex items-center gap-1" aria-label="Navigare pagini">
+          <a href="#page-1" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P1</a>
+          <a href="#page-2" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P2</a>
+          <a href="#page-3" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P3</a>
+          <a href="#page-4" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P4</a>
+          <a href="#page-5" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P5</a>
+          <a href="#page-6" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P6</a>
+          <a href="#page-7" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P7</a>
+          <a href="#page-8" class="px-2 py-1 text-[11px] font-mono bg-[#22252A] hover:bg-[#FF5A00] border border-[#2E323B] transition-colors">P8</a>
+        </nav>
+      </div>
+
+      <!-- Actions: Edit Contact, Upload Cover Photo, Print/Save PDF -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          id="toggleContactBtn"
+          type="button"
+          class="px-3 py-2 text-xs font-chakra font-bold uppercase tracking-wider bg-[#22252A] hover:border-[#FF5A00] border border-[#2E323B] text-zinc-200 transition-colors"
+        >
+          Editează Date Contact (P8)
+        </button>
+
+        <label
+          for="coverPhotoInput"
+          class="cursor-pointer px-3 py-2 text-xs font-chakra font-bold uppercase tracking-wider bg-[#22252A] hover:border-[#FF5A00] border border-[#2E323B] text-zinc-200 transition-colors"
+          title="Încarcă o poză locală pentru fundalul coperții"
+        >
+          Încarcă Poză Copertă
+          <input id="coverPhotoInput" type="file" accept="image/*" class="hidden" />
+        </label>
+
+        <button
+          id="printPdfBtn"
+          type="button"
+          class="px-4 py-2 text-xs font-chakra font-bold uppercase tracking-wider bg-[#FF5A00] hover:bg-[#e04f00] text-white transition-colors"
+          title="În fereastra de print, bifează Background graphics / Grafică de fundal"
+        >
+          Salvează / Printează PDF (A4)
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Helper Strip -->
+    <div class="bg-[#121418] border-t border-[#262932] px-4 py-1.5 text-center text-[11px] text-zinc-400">
+      Sfat export PDF: La printare (<span class="font-mono text-zinc-200">Ctrl+P</span>), alege <strong class="text-white">Save as PDF</strong>, format <strong class="text-white">A4</strong>, margini <strong class="text-white">None</strong> și bifează <strong class="text-[#FF5A00]">Background graphics</strong>.
+    </div>
+
+    <!-- Popover Editor for Page 8 Contact Details -->
+    <div id="contactPopover" class="hidden absolute right-4 top-full mt-2 w-80 sm:w-96 bg-[#181A1F] border-2 border-[#FF5A00] p-5 shadow-2xl z-50">
+      <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#2E323B]">
+        <span class="font-chakra font-bold text-xs uppercase tracking-widest text-[#FF5A00]">Date Contact Copertă Spate (P8)</span>
+        <button id="closeContactBtn" type="button" class="text-zinc-400 hover:text-white text-sm font-bold px-1">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-zinc-400 uppercase font-mono text-[10px] mb-1">Telefon</label>
+          <input id="inputPhone" type="text" placeholder="Ex: 0740 000 000" class="w-full bg-[#22252A] border border-[#2E323B] focus:border-[#FF5A00] px-3 py-2 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 uppercase font-mono text-[10px] mb-1">Email</label>
+          <input id="inputEmail" type="text" placeholder="Ex: contact@theoconstruct.ro" class="w-full bg-[#22252A] border border-[#2E323B] focus:border-[#FF5A00] px-3 py-2 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 uppercase font-mono text-[10px] mb-1">Website</label>
+          <input id="inputWebsite" type="text" placeholder="Ex: www.theoconstruct.ro" class="w-full bg-[#22252A] border border-[#2E323B] focus:border-[#FF5A00] px-3 py-2 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 uppercase font-mono text-[10px] mb-1">Adresă Depozit</label>
+          <input id="inputAddress" type="text" placeholder="Ex: Str. Exemplului nr. 10, București" class="w-full bg-[#22252A] border border-[#2E323B] focus:border-[#FF5A00] px-3 py-2 text-white outline-none" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PAGES CONTAINER (8 EXACT A4 SHEETS)
+       ========================================================================= -->
+  <main class="pages-wrapper py-4">
+
+    <!-- =======================================================================
+         PAGINA 1: COPERTĂ
+         ======================================================================= -->
+    <section id="page-1" class="a4-page">
+      <!-- Faded Architectural Construction Background (Replaceable via Toolbar) -->
+      <div
+        id="coverBgLayer"
+        class="bg-photo-cover"
+        style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80');"
+      ></div>
+      <div class="bg-grid-light"></div>
+
+      <!-- Diagonal Industrial Top Accent -->
+      <div class="absolute top-0 right-0 w-36 h-36 bg-[#FF5A00] z-[1]" style="clip-path: polygon(100% 0, 0 0, 100% 100%);"></div>
+      <div class="absolute bottom-0 left-0 w-full h-3 bg-[#181A1F] z-[3]"></div>
+      <div class="absolute bottom-0 left-0 w-1/3 h-3 bg-[#FF5A00] z-[4]"></div>
+
+      <div class="page-inner justify-between" style="padding: 15mm 15mm 12mm 15mm;">
+        <!-- Top Logo Bar -->
+        <div class="flex items-center justify-between border-b-2 border-[#181A1F] pb-5">
+          <div class="logo-slot" data-size="lg" data-dark="false" data-sub="true"></div>
+          <div class="text-right pr-6">
+            <span class="block font-mono text-[9pt] font-bold tracking-[0.2em] text-[#181A1F] uppercase">EDIȚIE TEHNICĂ</span>
+            <span class="block font-chakra font-bold text-[12pt] text-[#FF5A00] tracking-wider">CATALOG PRODUSE</span>
+          </div>
+        </div>
+
+        <!-- Hero Title Block -->
+        <div class="my-6 bg-[#181A1F] text-white p-7 border-l-8 border-[#FF5A00] shadow-lg">
+          <span class="inline-block bg-[#FF5A00] text-white font-mono text-[8.5pt] font-bold tracking-[0.2em] uppercase px-3 py-1 mb-3">
+            SISTEME COMPLETE PENTRU ȘANTIER
+          </span>
+          <h1 class="font-chakra font-bold text-[32pt] leading-[1.05] tracking-tight m-0">
+            CATALOG <span class="text-[#FF5A00]">PRODUSE</span>
+          </h1>
+          <p class="font-chakra font-semibold text-[11.5pt] tracking-[0.12em] uppercase text-zinc-200 mt-3">
+            SISTEME DE TERMOIZOLAȚIE • ADEZIVI • MORTARE USCATE • ACCESORII
+          </p>
+        </div>
+
+        <!-- Realistic 3D-Shaded Product Mockup Group -->
+        <div class="bg-white/95 border border-[#D1D5DB] border-t-4 border-t-[#FF5A00] p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-[8pt] font-bold tracking-[0.18em] text-[#FF5A00] uppercase">
+              GAMĂ CERTIFICATĂ // THEOCONSTRUCT
+            </span>
+            <span class="font-mono text-[8pt] text-zinc-500 uppercase">SR EN • TERMOSISTEME</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 items-end py-2">
+            <!-- Bag 1: VT 070 -->
+            <div class="flex flex-col items-center">
+              <div class="bag-slot" data-code="VT 070" data-title="ADEZIV POLISTIREN" data-weight="25 KG" data-accent="orange"></div>
+              <span class="mt-2 font-chakra font-bold text-[8.5pt] text-[#181A1F] uppercase">VT 070 • Lipire EPS</span>
+            </div>
+
+            <!-- Wrapped EPS 80 Pack -->
+            <div class="flex flex-col items-center">
+              <svg viewBox="0 0 180 155" class="w-full max-w-[155px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Shadow -->
+                <ellipse cx="90" cy="146" rx="74" ry="6" fill="#181A1F" fill-opacity="0.16" />
+                <!-- Wrapped Polystyrene Block (3D Isometric) -->
+                <polygon points="20,44 102,16 164,38 82,66" fill="#FFFFFF" stroke="#181A1F" stroke-width="2" />
+                <polygon points="20,44 82,66 82,138 20,116" fill="#F4F5F7" stroke="#181A1F" stroke-width="2" />
+                <polygon points="82,66 164,38 164,110 82,138" fill="#E5E7EB" stroke="#181A1F" stroke-width="2" />
+                <!-- EPS Sheet Lines -->
+                <line x1="20" y1="68" x2="82" y2="90" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="20" y1="92" x2="82" y2="114" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="82" y1="90" x2="164" y2="62" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="82" y1="114" x2="164" y2="86" stroke="#CBD5E1" stroke-width="1.2" />
+                <!-- TheoConstruct Orange & Charcoal Label Band -->
+                <polygon points="88,74 158,50 158,98 88,122" fill="#181A1F" />
+                <polygon points="88,74 158,50 158,64 88,88" fill="#FF5A00" />
+                <text x="123" y="75" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="9" text-anchor="middle" transform="rotate(-19 123 75)">THEOCONSTRUCT</text>
+                <text x="123" y="95" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="14" text-anchor="middle" transform="rotate(-19 123 95)">EPS 80</text>
+                <text x="123" y="109" fill="#FF5A00" font-family="monospace" font-weight="700" font-size="7" text-anchor="middle" transform="rotate(-19 123 109)">IGNIFUGAT</text>
+              </svg>
+              <span class="mt-2 font-chakra font-bold text-[8.5pt] text-[#181A1F] uppercase">EPS 50–200 • Baxuri</span>
+            </div>
+
+            <!-- Bag 2: VT 124 -->
+            <div class="flex flex-col items-center">
+              <div class="bag-slot" data-code="VT 124" data-title="GRESIE FLEXIBIL" data-weight="25 KG" data-accent="dark"></div>
+              <span class="mt-2 font-chakra font-bold text-[8.5pt] text-[#181A1F] uppercase">VT 124 • Ext / Flexibil</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 3 Division Pillars -->
+        <div class="grid grid-cols-3 gap-3 mt-5">
+          <div class="bg-[#F4F5F7] border border-[#E5E7EB] border-l-4 border-l-[#FF5A00] p-3">
+            <div class="font-chakra font-bold text-[9.5pt] text-[#181A1F]">01 // ADEZIVI</div>
+            <p class="text-[8pt] text-zinc-600 mt-1 leading-snug">VT 070, VT 080, VT 090, VT 100, VT 110, VT 122, VT 124.</p>
+          </div>
+          <div class="bg-[#F4F5F7] border border-[#E5E7EB] border-l-4 border-l-[#181A1F] p-3">
+            <div class="font-chakra font-bold text-[9.5pt] text-[#181A1F]">02 // MORTARE &amp; ȘAPE</div>
+            <p class="text-[8pt] text-zinc-600 mt-1 leading-snug">Șapă egalizare, tinci, zidărie BCA/cărămidă, tencuială VT 170.</p>
+          </div>
+          <div class="bg-[#F4F5F7] border border-[#E5E7EB] border-l-4 border-l-[#FF5A00] p-3">
+            <div class="font-chakra font-bold text-[9.5pt] text-[#181A1F]">03 // TERMOIZOLAȚII</div>
+            <p class="text-[8pt] text-zinc-600 mt-1 leading-snug">Polistiren EPS 50–200, XPS gofrat, vată bazaltică, dibluri, plasă.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGINA 2: DESPRE THEOCONSTRUCT & ARHITECTURA SISTEMELOR
+         ======================================================================= -->
+    <section id="page-2" class="a4-page">
+      <div class="bg-photo-layer" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80');"></div>
+      <div class="bg-grid-light"></div>
+
+      <div class="page-inner">
+        <!-- Page Header -->
+        <div class="flex items-end justify-between border-b-2 border-[#181A1F] pb-3 mb-5">
+          <div>
+            <span class="inline-block bg-[#FF5A00] text-white font-mono text-[7.5pt] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 mb-1.5">
+              01 // DESPRE DIVIZIE &amp; SISTEME
+            </span>
+            <h2 class="font-chakra font-bold text-[20pt] leading-none text-[#181A1F]">
+              Despre <span class="text-[#FF5A00]">TheoConstruct</span>
+            </h2>
+          </div>
+          <span class="font-mono text-[8pt] text-zinc-500 uppercase">ARHITECTURA SISTEMELOR</span>
+        </div>
+
+        <!-- Intro -->
+        <div class="bg-white/95 border border-[#E5E7EB] border-l-4 border-l-[#FF5A00] p-4 mb-5">
+          <p class="text-[9.5pt] text-[#22252A] leading-relaxed">
+            <strong>TheoConstruct</strong> furnizează sisteme complete de materiale de construcții și termoizolații gândite pentru performanță reală pe șantier. De la zidărie, șape și tencuieli până la termoizolații din polistiren expandat, extrudat sau vată bazaltică, toate componentele noastre sunt selectate să lucreze unitar și durabil.
+          </p>
+        </div>
+
+        <!-- 4 Client-Focused Pillars -->
+        <div class="grid grid-cols-2 gap-3.5 mb-6">
+          <div class="bg-[#F4F5F7]/95 border border-[#E5E7EB] p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="bg-[#181A1F] text-[#FF5A00] font-chakra font-bold text-[9pt] px-2 py-0.5">01</span>
+              <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">Soluții Complete pentru Șantier</h3>
+            </div>
+            <p class="text-[8.5pt] text-zinc-600 leading-relaxed">
+              Întregul pachet tehnic într-un singur loc: mortare de zidărie, tencuieli manuale sau mecanizate, șape, adezivi, polistiren EPS/XPS și accesorii de armare.
+            </p>
+          </div>
+
+          <div class="bg-[#F4F5F7]/95 border border-[#E5E7EB] p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="bg-[#181A1F] text-[#FF5A00] font-chakra font-bold text-[9pt] px-2 py-0.5">02</span>
+              <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">Certificate Conform SR EN</h3>
+            </div>
+            <p class="text-[8.5pt] text-zinc-600 leading-relaxed">
+              Materiale conforme cu standardele europene în vigoare: <strong>SR EN 12004+A1:2012</strong>, <strong>SR EN 13813:2003</strong>, <strong>SR EN 998-1/2:2016</strong> și <strong>EN 13162</strong>.
+            </p>
+          </div>
+
+          <div class="bg-[#F4F5F7]/95 border border-[#E5E7EB] p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="bg-[#181A1F] text-[#FF5A00] font-chakra font-bold text-[9pt] px-2 py-0.5">03</span>
+              <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">Consultanță Tehnică Dedicată</h3>
+            </div>
+            <p class="text-[8.5pt] text-zinc-600 leading-relaxed">
+              Calculăm necesarul exact pe baza suprafeței și a proiectului tău (incluzând pierderile tehnologice), recomandând densitatea optimă de polistiren și adezivul potrivit.
+            </p>
+          </div>
+
+          <div class="bg-[#F4F5F7]/95 border border-[#E5E7EB] p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="bg-[#181A1F] text-[#FF5A00] font-chakra font-bold text-[9pt] px-2 py-0.5">04</span>
+              <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">Livrare Rapidă Paletizată</h3>
+            </div>
+            <p class="text-[8.5pt] text-zinc-600 leading-relaxed">
+              Aprovizionare organizată direct la adresa lucrării, cu marfa protejată și programată în ritmul echipei tale de execuție.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Diagram: Anatomia unui Termosistem Complet -->
+        <div class="bg-[#181A1F] text-white p-5 border-t-4 border-[#FF5A00] mt-auto">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="font-mono text-[7.5pt] tracking-[0.18em] text-[#FF5A00] uppercase block">SCHEMĂ TEHNICĂ DE APLICARE</span>
+              <h3 class="font-chakra font-bold text-[13pt] text-white">Anatomia unui Termosistem Complet TheoConstruct</h3>
+            </div>
+            <span class="font-mono text-[7.5pt] text-zinc-400 border border-[#2E323B] px-2 py-1">6 STRATURI COMPATIBILE</span>
+          </div>
+
+          <div class="grid grid-cols-6 gap-2 text-center">
+            <div class="bg-[#22252A] border border-[#2E323B] p-2.5 flex flex-col justify-between">
+              <span class="font-mono text-[9pt] font-bold text-[#FF5A00]">01</span>
+              <div class="font-chakra font-bold text-[8pt] uppercase my-1.5 leading-tight">Strat Suport</div>
+              <span class="text-[7pt] text-zinc-400 leading-tight">Zidărie BCA / Cărămidă / Beton</span>
+            </div>
+            <div class="bg-[#22252A] border border-[#2E323B] p-2.5 flex flex-col justify-between">
+              <span class="font-mono text-[9pt] font-bold text-[#FF5A00]">02</span>
+              <div class="font-chakra font-bold text-[8pt] uppercase my-1.5 leading-tight">Adeziv Lipire</div>
+              <span class="text-[7pt] text-zinc-400 leading-tight">VT 070 / VT 080 / VT 090 / VT 100</span>
+            </div>
+            <div class="bg-[#22252A] border border-[#FF5A00] p-2.5 flex flex-col justify-between">
+              <span class="font-mono text-[9pt] font-bold text-[#FF5A00]">03</span>
+              <div class="font-chakra font-bold text-[8pt] uppercase my-1.5 leading-tight">Termoizolație</div>
+              <span class="text-[7pt] text-zinc-300 leading-tight">Polistiren EPS 70–200 / Vată Bazaltică</span>
+            </div>
+            <div class="bg-[#22252A] border border-[#2E323B] p-2.5 flex flex-col justify-between">
+              <span class="font-mono text-[9pt] font-bold text-[#FF5A00]">04</span>
+              <div class="font-chakra font-bold text-[8pt] uppercase my-1.5 leading-tight">Fixare Mecanică</div>
+              <span class="text-[7pt] text-zinc-400 leading-tight">Dibluri Termosistem (min. 6 buc/m²)</span>
+            </div>
+            <div class="bg-[#22252A] border border-[#2E323B] p-2.5 flex flex-col justify-between">
+              <span class="font-mono text-[9pt] font-bold text-[#FF5A00]">05</span>
+              <div class="font-chakra font-bold text-[8pt] uppercase my-1.5 leading-tight">Armare &amp; Șpaclu</div>
+              <span class="text-[7pt] text-zinc-400 leading-tight">Plasă Fibră + Profil Colț + Adeziv</span>
+            </div>
+            <div class="bg-[#22252A] border border-[#2E323B] p-2.5 flex flex-col justify-between">
+              <span class="font-mono text-[9pt] font-bold text-[#FF5A00]">06</span>
+              <div class="font-chakra font-bold text-[8pt] uppercase my-1.5 leading-tight">Strat Finisaj</div>
+              <span class="text-[7pt] text-zinc-400 leading-tight">Tinci VT 140 / Tencuială Decorativă</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="logo-slot" data-size="xs" data-dark="false" data-sub="false"></div>
+        <span class="font-mono text-[7.5pt]">CATALOG TEHNIC • PAGINA 02 / 08</span>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PAGINA 3: ADEZIVI TERMOIZOLAȚII (VT 070, VT 080, VT 090, VT 100)
+         ======================================================================= -->
+    <section id="page-3" class="a4-page">
+      <div class="bg-photo-layer" style="background-image: url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1200&q=80');"></div>
+      <div class="bg-grid-light"></div>
+
+      <div class="page-inner">
+        <div class="flex items-end justify-between border-b-2 border-[#181A1F] pb-2.5 mb-4">
+          <div>
+            <span class="inline-block bg-[#FF5A00] text-white font-mono text-[7.5pt] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 mb-1">
+              02 // ADEZIVI TERMOIZOLAȚII
+            </span>
+            <h2 class="font-chakra font-bold text-[19pt] leading-none text-[#181A1F]">
+              Adezivi Lipire &amp; Șpăcluire <span class="text-[#FF5A00]">VT 070 – VT 100</span>
+            </h2>
+          </div>
+          <span class="font-mono text-[8pt] text-zinc-500">SACI 25 KG</span>
+        </div>
+
+        <div class="flex flex-col gap-3 flex-1 justify-between">
+          <!-- VT 070 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-3 flex gap-4 items-center">
+            <div class="w-[27mm] shrink-0 bag-slot" data-code="VT 070" data-title="POLISTIREN EXPANDAT" data-weight="25 KG" data-accent="orange"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-chakra font-bold text-[11pt] text-[#181A1F] mb-1">
+                <span class="text-[#FF5A00]">VT 070</span> — Adeziv Lipire / Șpăcluire Polistiren Expandat
+              </h3>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[8pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Izolare termică și fonică cu polistiren expandat, interior și exterior.</div>
+                <div><strong>Suprafață suport:</strong> Întărită, curată și aderentă.</div>
+                <div><strong>Preparare:</strong> 6,0 – 6,5 L apă / sac (25 kg).</div>
+                <div><strong>Consum:</strong> 8 – 10 kg/m² (în funcție de strat).</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div class="col-span-2"><strong>Compoziție:</strong> Ciment, agregate, adaosuri minerale, plastificatori.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- VT 080 (PRODUS PREMIUM) -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#181A1F] p-3 flex gap-4 items-center relative">
+            <span class="absolute top-2 right-2 bg-[#FF5A00] text-white font-mono text-[7pt] font-bold px-2 py-0.5 tracking-wider uppercase">
+              PRODUS PREMIUM
+            </span>
+            <div class="w-[27mm] shrink-0 bag-slot" data-code="VT 080" data-title="EXPANDAT / EXTRUDAT" data-weight="25 KG" data-accent="dark"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-chakra font-bold text-[11pt] text-[#181A1F] mb-1 pr-28">
+                <span class="text-[#FF5A00]">VT 080</span> — Adeziv Lipire / Șpăcluire Polistiren Expandat / Extrudat
+              </h3>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[8pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Izolare termică și fonică cu polistiren expandat și extrudat, interior / exterior.</div>
+                <div><strong>Suprafață suport:</strong> Întărită, curată și aderentă.</div>
+                <div><strong>Preparare:</strong> 6,0 – 6,5 L apă / sac (25 kg).</div>
+                <div><strong>Consum:</strong> 8 – 10 kg/m² (în funcție de strat).</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div class="col-span-2"><strong>Compoziție:</strong> Ciment, agregate, adaosuri minerale, plastificatori.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- VT 090 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-3 flex gap-4 items-center">
+            <div class="w-[27mm] shrink-0 bag-slot" data-code="VT 090" data-title="VATĂ MINERALĂ / OSB" data-weight="25 KG" data-accent="orange"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-chakra font-bold text-[11pt] text-[#181A1F] mb-1">
+                <span class="text-[#FF5A00]">VT 090</span> — Adeziv Lipire / Șpăcluire Vată Minerală / OSB
+              </h3>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[8pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Izolare termică și fonică cu vată minerală / OSB, interior și exterior.</div>
+                <div><strong>Suprafață suport:</strong> Întărită, curată și aderentă.</div>
+                <div><strong>Preparare:</strong> 6,25 – 7,0 L apă / sac (25 kg).</div>
+                <div><strong>Consum:</strong> 8 – 10 kg/m² (în funcție de strat).</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div class="col-span-2"><strong>Compoziție:</strong> Ciment, agregate, adaosuri minerale, plastificatori.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- VT 100 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#181A1F] p-3 flex gap-4 items-center">
+            <div class="w-[27mm] shrink-0 bag-slot" data-code="VT 100" data-title="CU FIBRE ARMARE" data-weight="25 KG" data-accent="dark"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-chakra font-bold text-[11pt] text-[#181A1F] mb-1">
+                <span class="text-[#FF5A00]">VT 100</span> — Adeziv Lipire / Șpăcluire cu Fibre Armare Termoizolații
+              </h3>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[8pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Izolare termică și fonică cu polistiren, interior și exterior, rezistență sporită la fisurare.</div>
+                <div><strong>Suprafață suport:</strong> Întărită, curată și aderentă.</div>
+                <div><strong>Preparare:</strong> 6,0 – 6,5 L apă / sac (25 kg).</div>
+                <div><strong>Consum:</strong> 8 – 10 kg/m² (în funcție de strat).</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div class="col-span-2"><strong>Compoziție:</strong> Ciment, agregate, adaosuri minerale, plastificatori, <strong>fibre de armare</strong>.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="logo-slot" data-size="xs" data-dark="false" data-sub="false"></div>
+        <span class="font-mono text-[7.5pt]">CATALOG TEHNIC • PAGINA 03 / 08</span>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PAGINA 4: ADEZIV ALB & ADEZIVI PLACĂRI (VT 110, VT 122, VT 124)
+         ======================================================================= -->
+    <section id="page-4" class="a4-page">
+      <div class="bg-photo-layer" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80');"></div>
+      <div class="bg-grid-light"></div>
+
+      <div class="page-inner">
+        <div class="flex items-end justify-between border-b-2 border-[#181A1F] pb-2.5 mb-5">
+          <div>
+            <span class="inline-block bg-[#FF5A00] text-white font-mono text-[7.5pt] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 mb-1">
+              02 // ADEZIV ALB &amp; PLACĂRI CERAMICE
+            </span>
+            <h2 class="font-chakra font-bold text-[19pt] leading-none text-[#181A1F]">
+              Adezivi Speciali &amp; Placări <span class="text-[#FF5A00]">VT 110 – VT 124</span>
+            </h2>
+          </div>
+          <span class="font-mono text-[8pt] text-zinc-500">SACI 25 KG</span>
+        </div>
+
+        <div class="flex flex-col gap-5 flex-1">
+          <!-- VT 110 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-4 flex gap-5 items-center">
+            <div class="w-[31mm] shrink-0 bag-slot" data-code="VT 110" data-title="ADEZIV ALB FIBRE" data-weight="25 KG" data-accent="orange"></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-chakra font-bold text-[12pt] text-[#181A1F] mb-2">
+                <span class="text-[#FF5A00]">VT 110</span> — Adeziv Alb Lipire / Șpăcluire cu Fibre Armare pentru Termoizolații
+              </h3>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[8.5pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Lucrări de izolare termică și fonică cu polistiren, în interiorul sau exteriorul clădirilor.</div>
+                <div><strong>Suprafață suport:</strong> Întărită, curată și aderentă.</div>
+                <div><strong>Preparare:</strong> 6,0 – 6,5 L apă / sac (25 kg).</div>
+                <div><strong>Consum:</strong> 8 – 10 kg/m² (în funcție de strat).</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div class="col-span-2"><strong>Compoziție:</strong> <strong>Ciment alb</strong>, agregate, adaosuri minerale, plastificatori, <strong>fibre de armare</strong>.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- VT 122 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#181A1F] p-4 flex gap-5 items-center">
+            <div class="w-[31mm] shrink-0 bag-slot" data-code="VT 122" data-title="GRESIE INTERIOR" data-weight="25 KG" data-accent="dark"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-chakra font-bold text-[12pt] text-[#181A1F]">
+                  <span class="text-[#FF5A00]">VT 122</span> — Adeziv Gresie / Faianță Interior
+                </h3>
+                <span class="font-mono text-[7.5pt] font-bold bg-[#F4F5F7] border border-[#D1D5DB] px-2 py-0.5 text-[#181A1F] shrink-0">SR EN 12004+A1:2012</span>
+              </div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[8.5pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Pentru lucrări de faianțare și placări de gresie în interior.</div>
+                <div><strong>Suprafață suport:</strong> Întărită, curată și aderentă.</div>
+                <div><strong>Preparare:</strong> 6,0 – 6,5 L apă / sac (25 kg).</div>
+                <div><strong>Consum:</strong> 3 – 4 kg/m² (funcție de suport).</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div class="col-span-2"><strong>Compoziție:</strong> Ciment, adaosuri minerale, polimeri, plastificatori.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- VT 124 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-4 flex gap-5 items-center">
+            <div class="w-[31mm] shrink-0 bag-slot" data-code="VT 124" data-title="EXTERIOR FLEXIBIL" data-weight="25 KG" data-accent="orange"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-chakra font-bold text-[12pt] text-[#181A1F]">
+                  <span class="text-[#FF5A00]">VT 124</span> — Adeziv Gresie / Faianță Exterior / Flexibil
+                </h3>
+                <span class="font-mono text-[7.5pt] font-bold bg-[#F4F5F7] border border-[#D1D5DB] px-2 py-0.5 text-[#181A1F] shrink-0">SR EN 12004+A1:2012</span>
+              </div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[8.5pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Pentru lucrări de faianțare și placări de gresie la interior și exterior (formulă flexibilă).</div>
+                <div><strong>Suprafață suport:</strong> Întărită, curată și aderentă.</div>
+                <div><strong>Preparare:</strong> 6,0 – 6,5 L apă / sac (25 kg).</div>
+                <div><strong>Consum:</strong> 3 – 4 kg/m² (funcție de suport).</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div class="col-span-2"><strong>Compoziție:</strong> Ciment, adaosuri minerale, polimeri, plastificatori.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Technical Note Banner -->
+          <div class="mt-auto bg-[#181A1F] text-white p-4 border-l-4 border-[#FF5A00] text-[8.5pt] leading-relaxed">
+            <strong class="text-[#FF5A00] font-chakra uppercase tracking-wider">Recomandare aplicare:</strong>
+            Toți adezivii se amestecă mecanic cu cantitatea recomandată de apă curată până la obținerea unei paste omogene, fără aglomerări. Se aplică pe suporturi stabile, desprafuite, respectând condițiile de temperatură din fișa tehnică (+5°C până la +30°C).
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="logo-slot" data-size="xs" data-dark="false" data-sub="false"></div>
+        <span class="font-mono text-[7.5pt]">CATALOG TEHNIC • PAGINA 04 / 08</span>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PAGINA 5: MORTARE USCATE, ȘAPE & TENCUIELI (VT 050 – VT 170)
+         ======================================================================= -->
+    <section id="page-5" class="a4-page">
+      <div class="bg-photo-layer" style="background-image: url('https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1200&q=80');"></div>
+      <div class="bg-grid-light"></div>
+
+      <div class="page-inner">
+        <div class="flex items-end justify-between border-b-2 border-[#181A1F] pb-2.5 mb-4">
+          <div>
+            <span class="inline-block bg-[#FF5A00] text-white font-mono text-[7.5pt] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 mb-1">
+              03 // MORTARE USCATE, ȘAPE &amp; TENCUIELI
+            </span>
+            <h2 class="font-chakra font-bold text-[19pt] leading-none text-[#181A1F]">
+              Zidărie, Șape &amp; Tencuieli <span class="text-[#FF5A00]">VT 050 – VT 170</span>
+            </h2>
+          </div>
+          <span class="font-mono text-[8pt] text-zinc-500">SACI 25 KG / 30 KG</span>
+        </div>
+
+        <!-- Balanced 2+2+1 Architectural Grid -->
+        <div class="grid grid-cols-2 gap-3 flex-1">
+          <!-- VT 050 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-t-4 border-t-[#FF5A00] p-3 flex flex-col justify-between">
+            <div class="flex gap-3 items-start">
+              <div class="w-[22mm] shrink-0 bag-slot" data-code="VT 050" data-title="ȘAPĂ EGALIZARE" data-weight="30 KG" data-accent="orange"></div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-chakra font-bold text-[10pt] leading-tight text-[#181A1F] mb-1">
+                  <span class="text-[#FF5A00]">VT 050</span> — Șapă de Egalizare Int / Ext
+                </h3>
+                <span class="inline-block font-mono text-[7pt] font-bold bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 mb-1.5">SR EN 13813:2003</span>
+                <p class="text-[7.8pt] text-zinc-700 leading-snug">
+                  <strong>Utilizare:</strong> Egalizarea suprafețelor interioare sau exterioare. Suport întărit min. 28 zile, curat, uscat.
+                </p>
+              </div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-[#E5E7EB] text-[7.6pt] text-zinc-700 space-y-0.5">
+              <div><strong>Preparare:</strong> 3,0 – 4,2 L apă / sac (30 kg) • <strong>Valabilitate:</strong> 12 luni</div>
+              <div><strong>Consum:</strong> 1,6 – 3,0 kg/m² / 1 mm</div>
+              <div><strong>Compoziție:</strong> Ciment, nisip, superfluidificator.</div>
+            </div>
+          </article>
+
+          <!-- VT 140 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-t-4 border-t-[#181A1F] p-3 flex flex-col justify-between">
+            <div class="flex gap-3 items-start">
+              <div class="w-[22mm] shrink-0 bag-slot" data-code="VT 140" data-title="TINCI INT / EXT" data-weight="25 KG" data-accent="dark"></div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-chakra font-bold text-[10pt] leading-tight text-[#181A1F] mb-1">
+                  <span class="text-[#FF5A00]">VT 140</span> — Tinci Interior / Exterior
+                </h3>
+                <span class="inline-block font-mono text-[7pt] font-bold bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 mb-1.5">SR EN 998-1:2016</span>
+                <p class="text-[7.8pt] text-zinc-700 leading-snug">
+                  <strong>Utilizare:</strong> Finisarea tencuielilor brute interior / exterior. Suport tencuială brută întărită min. 28 zile.
+                </p>
+              </div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-[#E5E7EB] text-[7.6pt] text-zinc-700 space-y-0.5">
+              <div><strong>Preparare:</strong> 5,0 – 5,5 L apă / sac (25 kg) • <strong>Valabilitate:</strong> 12 luni</div>
+              <div><strong>Consum:</strong> 3 – 4 kg/m²</div>
+              <div><strong>Compoziție:</strong> Ciment, var, adaosuri minerale, plastificatori.</div>
+            </div>
+          </article>
+
+          <!-- VT 155 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-t-4 border-t-[#181A1F] p-3 flex flex-col justify-between">
+            <div class="flex gap-3 items-start">
+              <div class="w-[22mm] shrink-0 bag-slot" data-code="VT 155" data-title="ZIDĂRIE BCA" data-weight="25 KG" data-accent="dark"></div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-chakra font-bold text-[10pt] leading-tight text-[#181A1F] mb-1">
+                  <span class="text-[#FF5A00]">VT 155</span> — Mortar Zidărie BCA / BCU
+                </h3>
+                <span class="inline-block font-mono text-[7pt] font-bold bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 mb-1.5">SR EN 998-2:2016</span>
+                <p class="text-[7.8pt] text-zinc-700 leading-snug">
+                  <strong>Utilizare:</strong> Zidirea clădirilor cu blocuri de BCA / BCU, YTONG etc.
+                </p>
+              </div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-[#E5E7EB] text-[7.6pt] text-zinc-700 space-y-0.5">
+              <div><strong>Preparare:</strong> 5,0 – 5,5 L apă / sac (25 kg) • <strong>Valabilitate:</strong> 12 luni</div>
+              <div><strong>Consum:</strong> 4 – 9 kg/m²</div>
+              <div><strong>Compoziție:</strong> Ciment, adaosuri minerale.</div>
+            </div>
+          </article>
+
+          <!-- VT 160 -->
+          <article class="bg-white/95 border border-[#D1D5DB] border-t-4 border-t-[#FF5A00] p-3 flex flex-col justify-between">
+            <div class="flex gap-3 items-start">
+              <div class="w-[22mm] shrink-0 bag-slot" data-code="VT 160" data-title="ZIDĂRIE CĂRĂMIDĂ" data-weight="30 KG" data-accent="orange"></div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-chakra font-bold text-[10pt] leading-tight text-[#181A1F] mb-1">
+                  <span class="text-[#FF5A00]">VT 160</span> — Mortar Zidărie Cărămidă / Bloc Ceramic
+                </h3>
+                <span class="inline-block font-mono text-[7pt] font-bold bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 mb-1.5">SR EN 998-2:2016</span>
+                <p class="text-[7.8pt] text-zinc-700 leading-snug">
+                  <strong>Utilizare:</strong> Zidirea clădirilor cu blocuri de beton, cărămidă sau blocuri de beton ușor.
+                </p>
+              </div>
+            </div>
+            <div class="mt-2 pt-2 border-t border-[#E5E7EB] text-[7.6pt] text-zinc-700 space-y-0.5">
+              <div><strong>Preparare:</strong> 6,0 – 6,6 L apă / sac (30 kg) • <strong>Valabilitate:</strong> 12 luni</div>
+              <div><strong>Consum:</strong> 1,5 – 1,8 kg/m² / 1 mm</div>
+              <div><strong>Compoziție:</strong> Ciment, adaosuri minerale.</div>
+            </div>
+          </article>
+
+          <!-- VT 170 (Full Width Span) -->
+          <article class="col-span-2 bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-3.5 flex gap-4 items-center">
+            <div class="w-[25mm] shrink-0 bag-slot" data-code="VT 170" data-title="TENCUIALĂ MAN / MEC" data-weight="30 KG" data-accent="orange"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="font-chakra font-bold text-[11.5pt] text-[#181A1F]">
+                  <span class="text-[#FF5A00]">VT 170</span> — Tencuială Manuală / Mecanizată Interior / Exterior
+                </h3>
+                <span class="font-mono text-[7.5pt] font-bold bg-[#F4F5F7] border border-[#D1D5DB] px-2 py-0.5 text-[#181A1F] shrink-0">SR EN 998-1:2016</span>
+              </div>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[8pt] text-zinc-700 leading-snug">
+                <div class="col-span-2"><strong>Utilizare:</strong> Lucrări de tencuire interior / exterior pe beton, cărămidă, BCA, BCU, YTONG etc.</div>
+                <div><strong>Preparare:</strong> 6,0 – 7,5 L apă / sac (30 kg).</div>
+                <div><strong>Consum:</strong> 12 – 14 kg/m² / 1 cm grosime.</div>
+                <div><strong>Valabilitate:</strong> 12 luni de la data fabricației.</div>
+                <div><strong>Compoziție:</strong> Ciment, var, adaosuri minerale, plastificatori.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="logo-slot" data-size="xs" data-dark="false" data-sub="false"></div>
+        <span class="font-mono text-[7.5pt]">CATALOG TEHNIC • PAGINA 05 / 08</span>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PAGINA 6: POLISTIREN EXPANDAT IGNIFUGAT (EPS 50 – EPS 200)
+         ======================================================================= -->
+    <section id="page-6" class="a4-page">
+      <div class="bg-photo-layer" style="background-image: url('https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=1200&q=80');"></div>
+      <div class="bg-grid-light"></div>
+
+      <div class="page-inner">
+        <div class="flex items-end justify-between border-b-2 border-[#181A1F] pb-2.5 mb-4">
+          <div>
+            <span class="inline-block bg-[#FF5A00] text-white font-mono text-[7.5pt] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 mb-1">
+              04 // TERMOIZOLAȚII POLISTIREN
+            </span>
+            <h2 class="font-chakra font-bold text-[19pt] leading-none text-[#181A1F]">
+              Polistiren Expandat Ignifugat <span class="text-[#FF5A00]">EPS 50 – EPS 200</span>
+            </h2>
+          </div>
+          <span class="font-mono text-[8pt] text-zinc-500">9 CLASE DE DENSITATE</span>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="bg-white/95 border border-[#181A1F] overflow-hidden mb-4">
+          <table class="w-full border-collapse text-[8.2pt]">
+            <thead>
+              <tr class="bg-[#181A1F] text-white border-b-2 border-[#FF5A00]">
+                <th class="text-left py-2 px-3 font-chakra uppercase tracking-wider w-[20%]">Tip EPS</th>
+                <th class="text-left py-2 px-3 font-chakra uppercase tracking-wider w-[28%]">Aplicație Principală</th>
+                <th class="text-left py-2 px-3 font-chakra uppercase tracking-wider w-[52%]">Domeniu de Utilizare</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E5E7EB]">
+              <tr class="bg-white">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#FF5A00] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 50</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Interior</td>
+                <td class="py-1.5 px-3 text-zinc-600">Termo și fonoizolații interioare ușoare pentru construcții civile noi sau reabilitări.</td>
+              </tr>
+              <tr class="bg-[#F4F5F7]">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#FF5A00] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 60</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Interior</td>
+                <td class="py-1.5 px-3 text-zinc-600">Izolații termice și fonice la interior, tavane false, spații neîncărcate mecanic.</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#FF5A00] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 70</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Interior / Exterior</td>
+                <td class="py-1.5 px-3 text-zinc-600">Fațade rezidențiale, acoperișuri și pereți interiori pentru construcții noi sau reabilitate.</td>
+              </tr>
+              <tr class="bg-[#F4F5F7]">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#FF5A00] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 80</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Fațade • Int / Ext</td>
+                <td class="py-1.5 px-3 text-zinc-600">Standardul recomandat pentru termosisteme de fațadă (ETICS), rezistență optimă la compresiune.</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#181A1F] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 90</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Exterior / Terase / Șape</td>
+                <td class="py-1.5 px-3 text-zinc-600">Fațade solicitate, terase, pardoseli cu trafic mediu și sub șape de egalizare.</td>
+              </tr>
+              <tr class="bg-[#F4F5F7]">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#181A1F] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 100</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Pardoseli Trafic Ușor</td>
+                <td class="py-1.5 px-3 text-zinc-600">Interior / exterior, pardoseli cu trafic ușor, terase și șape cu încărcare moderată.</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#181A1F] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 120</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Pardoseli Trafic Mediu</td>
+                <td class="py-1.5 px-3 text-zinc-600">Exterior, terase circulabile, pardoseli cu trafic mediu și șape rezidențiale/comerciale.</td>
+              </tr>
+              <tr class="bg-[#F4F5F7]">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#181A1F] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 150</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Pardoseli Trafic Greu</td>
+                <td class="py-1.5 px-3 text-zinc-600">Exterior, terase, pardoseli cu trafic greu și încărcări mecanice ridicate.</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="py-1.5 px-3"><span class="inline-block bg-[#181A1F] text-white font-chakra font-bold px-2 py-0.5 text-[8pt] w-16 text-center">EPS 200</span></td>
+                <td class="py-1.5 px-3 font-semibold text-[#181A1F]">Industrial / Trafic Greu</td>
+                <td class="py-1.5 px-3 text-zinc-600">Aplicații industriale și civile cu solicitări extreme la compresiune, terase și pardoseli grele.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Wrapped Polystyrene Mockup Banner -->
+        <div class="mt-auto bg-[#181A1F] text-white p-4 border-t-4 border-[#FF5A00] flex items-center gap-6">
+          <svg viewBox="0 0 180 120" class="w-40 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,36 96,12 162,32 84,56" fill="#FFFFFF" stroke="#FF5A00" stroke-width="1.8" />
+            <polygon points="18,36 84,56 84,110 18,90" fill="#E5E7EB" stroke="#181A1F" stroke-width="1.5" />
+            <polygon points="84,56 162,32 162,86 84,110" fill="#CBD5E1" stroke="#181A1F" stroke-width="1.5" />
+            <polygon points="90,62 156,42 156,78 90,98" fill="#181A1F" />
+            <polygon points="90,62 156,42 156,52 90,72" fill="#FF5A00" />
+            <text x="123" y="61" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="7.5" text-anchor="middle" transform="rotate(-17 123 61)">THEOCONSTRUCT</text>
+            <text x="123" y="79" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="12" text-anchor="middle" transform="rotate(-17 123 79)">EPS 50–200</text>
+          </svg>
+          <div>
+            <span class="font-mono text-[7.5pt] text-[#FF5A00] uppercase tracking-widest block mb-1">AMBALARE &amp; LIVRARE ȘANTIER</span>
+            <h3 class="font-chakra font-bold text-[12pt] text-white mb-1">Baxuri Ignifugate &amp; Paletizate TheoConstruct</h3>
+            <p class="text-[8.2pt] text-zinc-300 leading-relaxed">
+              Disponibil în grosimi uzuale (5, 8, 10, 12, 15, 20 cm), ambalat în folie protectoare cu etichetă de identificare a densității. Se livrează împreună cu adezivii dedicați <strong>VT 070 / VT 080 / VT 100</strong> și accesoriile de armare.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="logo-slot" data-size="xs" data-dark="false" data-sub="false"></div>
+        <span class="font-mono text-[7.5pt]">CATALOG TEHNIC • PAGINA 06 / 08</span>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PAGINA 7: ACCESORII TERMOSISTEME
+         ======================================================================= -->
+    <section id="page-7" class="a4-page">
+      <div class="bg-photo-layer" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80');"></div>
+      <div class="bg-grid-light"></div>
+
+      <div class="page-inner">
+        <div class="flex items-end justify-between border-b-2 border-[#181A1F] pb-2.5 mb-4">
+          <div>
+            <span class="inline-block bg-[#FF5A00] text-white font-mono text-[7.5pt] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 mb-1">
+              05 // ACCESORII TERMOSISTEME
+            </span>
+            <h2 class="font-chakra font-bold text-[19pt] leading-none text-[#181A1F]">
+              Componente &amp; <span class="text-[#FF5A00]">Accesorii</span>
+            </h2>
+          </div>
+          <span class="font-mono text-[8pt] text-zinc-500">SISTEM INTEGRAT</span>
+        </div>
+
+        <div class="flex flex-col gap-3 flex-1 justify-between">
+          <!-- 1. Dibluri -->
+          <div class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-3 flex gap-4 items-center">
+            <svg viewBox="0 0 90 65" class="w-20 h-14 shrink-0 bg-[#F4F5F7] border border-[#E5E7EB] p-1" fill="none">
+              <ellipse cx="22" cy="32" rx="7" ry="18" fill="#181A1F" />
+              <rect x="24" y="27" width="48" height="10" fill="#FF5A00" />
+              <polygon points="72,27 82,32 72,37" fill="#181A1F" />
+              <line x1="36" y1="27" x2="36" y2="37" stroke="#FFFFFF" stroke-width="1.5" />
+              <line x1="48" y1="27" x2="48" y2="37" stroke="#FFFFFF" stroke-width="1.5" />
+              <line x1="60" y1="27" x2="60" y2="37" stroke="#FFFFFF" stroke-width="1.5" />
+            </svg>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">1. Dibluri din Material Plastic pentru Termosisteme</h3>
+                <span class="font-mono text-[7pt] bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 text-[#FF5A00] font-bold">FIXARE</span>
+              </div>
+              <p class="text-[8pt] text-zinc-700 leading-snug">
+                Se utilizează conform regulilor de calcul aplicabile termosistemelor, asigurând rezistența la solicitările statice și dinamice transmise de structura clădirii și compatibilitatea deplină între diblu și suportul de înglobare.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Polistiren Extrudat XPS Gofrat -->
+          <div class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#181A1F] p-3 flex gap-4 items-center">
+            <svg viewBox="0 0 90 65" class="w-20 h-14 shrink-0 bg-[#F4F5F7] border border-[#E5E7EB] p-1" fill="none">
+              <polygon points="10,36 45,16 80,32 45,52" fill="#FFF7ED" stroke="#FF5A00" stroke-width="1.5" />
+              <polygon points="10,36 45,52 45,60 10,44" fill="#FED7AA" stroke="#181A1F" stroke-width="1.2" />
+              <polygon points="45,52 80,32 80,40 45,60" fill="#FDBA74" stroke="#181A1F" stroke-width="1.2" />
+              <line x1="25" y1="30" x2="60" y2="30" stroke="#FF5A00" stroke-width="1" stroke-dasharray="2 2" />
+              <line x1="30" y1="38" x2="64" y2="38" stroke="#FF5A00" stroke-width="1" stroke-dasharray="2 2" />
+            </svg>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">2. Polistiren Extrudat (XPS) cu Suprafață Gofrată</h3>
+                <span class="font-mono text-[7pt] bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 text-[#181A1F] font-bold">SOCLU &amp; FUNDAȚII</span>
+              </div>
+              <p class="text-[8pt] text-zinc-700 leading-snug">
+                Plăci cu suprafață rugoasă (gofrată) special concepută pentru o aderență superioară a mortarului și adezivilor. Recomandat pentru socluri, fundații, buiandrugi și zone expuse la umiditate.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Profil Colț Aluminiu cu Plasă -->
+          <div class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-3 flex gap-4 items-center">
+            <svg viewBox="0 0 90 65" class="w-20 h-14 shrink-0 bg-[#F4F5F7] border border-[#E5E7EB] p-1" fill="none">
+              <polygon points="45,8 52,12 52,58 45,54" fill="#181A1F" />
+              <polygon points="45,8 38,12 38,58 45,54" fill="#64748B" />
+              <rect x="16" y="14" width="22" height="40" stroke="#FF5A00" stroke-width="1.2" stroke-dasharray="3 2" />
+              <rect x="52" y="14" width="22" height="40" stroke="#FF5A00" stroke-width="1.2" stroke-dasharray="3 2" />
+            </svg>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">3. Profil de Colț din Aluminiu cu Plasă Fibră de Sticlă</h3>
+                <span class="font-mono text-[7pt] bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 text-[#FF5A00] font-bold">MUCHII</span>
+              </div>
+              <p class="text-[8pt] text-zinc-700 leading-snug">
+                Confecționat prin laminare la rece din tablă de aluminiu, pentru protecția colțurilor la interior și exterior. Garantează continuitatea plasei înglobate în adeziv și formarea estetică a muchiilor.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Vată Minerală Bazaltică -->
+          <div class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#181A1F] p-3 flex gap-4 items-center">
+            <svg viewBox="0 0 90 65" class="w-20 h-14 shrink-0 bg-[#F4F5F7] border border-[#E5E7EB] p-1" fill="none">
+              <polygon points="10,34 45,14 80,30 45,50" fill="#9CA3AF" stroke="#181A1F" stroke-width="1.4" />
+              <polygon points="10,34 45,50 45,58 10,42" fill="#6B7280" stroke="#181A1F" stroke-width="1.4" />
+              <polygon points="45,50 80,30 80,38 45,58" fill="#4B5563" stroke="#181A1F" stroke-width="1.4" />
+              <text x="45" y="34" fill="#FFFFFF" font-family="monospace" font-weight="700" font-size="7" text-anchor="middle">EN 13162</text>
+            </svg>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">4. Vată Minerală Bazaltică (EN 13162 — MW)</h3>
+                <span class="font-mono text-[7pt] bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 text-[#181A1F] font-bold">PROTECȚIE FOC</span>
+              </div>
+              <p class="text-[8pt] text-zinc-700 leading-snug">
+                Plăci rigide din fibre împletite de rocă topită, rezistente la comprimare și exfoliere. Material natural anorganic cu proprietăți termoizolante, fonoizolante și protecție excelentă împotriva incendiilor.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5. Plasă Armare Fibră de Sticlă -->
+          <div class="bg-white/95 border border-[#D1D5DB] border-l-4 border-l-[#FF5A00] p-3 flex gap-4 items-center">
+            <svg viewBox="0 0 90 65" class="w-20 h-14 shrink-0 bg-[#F4F5F7] border border-[#E5E7EB] p-1" fill="none">
+              <ellipse cx="26" cy="14" rx="10" ry="4" fill="#FFFFFF" stroke="#181A1F" stroke-width="1.5" />
+              <path d="M16 14 L16 54 C16 57 36 57 36 54 L36 14" fill="#FFF7ED" stroke="#181A1F" stroke-width="1.5" />
+              <rect x="36" y="20" width="40" height="32" stroke="#FF5A00" stroke-width="1.5" />
+              <line x1="46" y1="20" x2="46" y2="52" stroke="#FF5A00" stroke-width="0.9" />
+              <line x1="56" y1="20" x2="56" y2="52" stroke="#FF5A00" stroke-width="0.9" />
+              <line x1="66" y1="20" x2="66" y2="52" stroke="#FF5A00" stroke-width="0.9" />
+              <line x1="36" y1="30" x2="76" y2="30" stroke="#FF5A00" stroke-width="0.9" />
+              <line x1="36" y1="41" x2="76" y2="41" stroke="#FF5A00" stroke-width="0.9" />
+            </svg>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <h3 class="font-chakra font-bold text-[10.5pt] text-[#181A1F]">5. Plasă de Armare din Fibră de Sticlă</h3>
+                <span class="font-mono text-[7pt] bg-[#F4F5F7] border border-[#D1D5DB] px-1.5 py-0.5 text-[#FF5A00] font-bold">ARMARE</span>
+              </div>
+              <p class="text-[8pt] text-zinc-700 leading-snug">
+                Strat activ de protecție mecanică și atmosferică al termosistemului. Se înglobează vertical în masa de șpaclu cu <strong>suprapuneri de minim 10 cm</strong> la îmbinări, acoperită complet cu un nou strat de adeziv.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="logo-slot" data-size="xs" data-dark="false" data-sub="false"></div>
+        <span class="font-mono text-[7.5pt]">CATALOG TEHNIC • PAGINA 07 / 08</span>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PAGINA 8: COPERTĂ SPATE / CONTACT
+         ======================================================================= -->
+    <section id="page-8" class="a4-page dark-page">
+      <div class="bg-grid-dark"></div>
+      <!-- Top & Side Architectural Orange Accent -->
+      <div class="absolute top-0 left-0 w-full h-3 bg-[#FF5A00] z-[3]"></div>
+      <div class="absolute bottom-0 right-0 w-44 h-44 bg-[#FF5A00]/10 z-[1]" style="clip-path: polygon(100% 0, 100% 100%, 0 100%);"></div>
+
+      <div class="page-inner justify-center" style="padding: 18mm 18mm 12mm 18mm;">
+        <!-- Large Official Logo on White Card -->
+        <div class="mb-10">
+          <div class="logo-slot" data-size="lg" data-dark="true" data-sub="true"></div>
+        </div>
+
+        <span class="inline-block bg-[#FF5A00] text-white font-mono text-[8pt] font-bold tracking-[0.2em] uppercase px-3 py-1 mb-4 w-fit">
+          CONTACT &amp; OFERTARE DIRECTĂ
+        </span>
+
+        <h2 class="font-chakra font-bold text-[28pt] leading-[1.08] text-white mb-4">
+          Solicită o <span class="text-[#FF5A00]">ofertă tehnică</span><br />pentru proiectul tău.
+        </h2>
+
+        <p class="text-[10.5pt] text-zinc-300 leading-relaxed max-w-[140mm] mb-10">
+          Trimite-ne lista de materiale sau suprafața lucrării pentru calculul necesarului de polistiren, adezivi, mortare uscate și transport paletizat direct la șantier.
+        </p>
+
+        <!-- Editable Contact Blocks -->
+        <div class="space-y-3.5 max-w-[155mm]">
+          <div class="flex border border-[#2E323B] bg-[#22252A]">
+            <div class="w-40 bg-[#FF5A00] text-white font-chakra font-bold text-[9pt] uppercase tracking-widest px-4 py-3.5 flex items-center">
+              TELEFON
+            </div>
+            <div id="displayPhone" class="flex-1 px-5 py-3.5 font-chakra font-bold text-[12pt] text-white tracking-wider">
+              [TELEFON]
+            </div>
+          </div>
+
+          <div class="flex border border-[#2E323B] bg-[#22252A]">
+            <div class="w-40 bg-[#FF5A00] text-white font-chakra font-bold text-[9pt] uppercase tracking-widest px-4 py-3.5 flex items-center">
+              EMAIL
+            </div>
+            <div id="displayEmail" class="flex-1 px-5 py-3.5 font-chakra font-bold text-[11.5pt] text-white tracking-wide">
+              [EMAIL]
+            </div>
+          </div>
+
+          <div class="flex border border-[#2E323B] bg-[#22252A]">
+            <div class="w-40 bg-[#FF5A00] text-white font-chakra font-bold text-[9pt] uppercase tracking-widest px-4 py-3.5 flex items-center">
+              WEBSITE
+            </div>
+            <div id="displayWebsite" class="flex-1 px-5 py-3.5 font-chakra font-bold text-[11.5pt] text-white tracking-wide">
+              [WEBSITE]
+            </div>
+          </div>
+
+          <div class="flex border border-[#2E323B] bg-[#22252A]">
+            <div class="w-40 bg-[#FF5A00] text-white font-chakra font-bold text-[9pt] uppercase tracking-widest px-4 py-3.5 flex items-center">
+              ADRESĂ DEPOZIT
+            </div>
+            <div id="displayAddress" class="flex-1 px-5 py-3.5 font-chakra font-bold text-[10.5pt] text-white tracking-wide">
+              [ADRESĂ DEPOZIT]
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span class="font-chakra font-bold text-white">Theo<span class="text-[#FF5A00]">Construct</span> <span class="font-jakarta font-normal text-zinc-400 ml-1">— Materiale de Construcții • Izolații</span></span>
+        <span class="font-mono text-[7.5pt]">PAGINA 08 / 08</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SCRIPTS: SVG LOGO & 3D BAG RENDERER + LIVE CONTACT EDITOR + COVER UPLOAD
+       ========================================================================= -->
+  <script>
+    /**
+     * Generates the official TheoConstruct 3D Isometric SVG Logo
+     */
+    function renderTheoConstructLogo(size, darkBg, showSub) {
+      const cfg = {
+        xs: { icon: 22, text: 'text-[10pt]', sub: 'text-[6pt]' },
+        md: { icon: 42, text: 'text-[18pt]', sub: 'text-[7.5pt]' },
+        lg: { icon: 56, text: 'text-[24pt]', sub: 'text-[8.5pt]' }
+      }[size] || { icon: 36, text: 'text-[14pt]', sub: 'text-[7pt]' };
+
+      const darkFill = darkBg ? '#FFFFFF' : '#181A1F';
+      const darkShade = darkBg ? '#CBD5E1' : '#323741';
+      const textMain = darkBg ? '#FFFFFF' : '#181A1F';
+      const subColor = darkBg ? '#9CA3AF' : '#22252A';
+
+      return `
+        <div style="display:inline-flex;align-items:center;gap:${size === 'xs' ? '6px' : '12px'};">
+          <svg width="${cfg.icon}" height="${cfg.icon}" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <polygon points="14,50 32,41 32,54 14,62" fill="${darkShade}" />
+            <polygon points="14,68 32,60 32,73 14,80" fill="${darkShade}" />
+            <polygon points="14,86 32,79 32,96 14,96" fill="${darkShade}" />
+            <polygon points="14,32 64,7 64,25 49,33 49,96 35,96 35,40 14,49" fill="#FF5A00" />
+            <polygon points="64,7 94,22 94,38 64,25" fill="${darkFill}" />
+            <polygon points="54,37 64,32 64,49 54,53" fill="${darkShade}" />
+            <polygon points="64,32 108,52 108,66 64,49" fill="${darkFill}" />
+            <polygon points="54,59 64,55 64,72 54,75" fill="${darkShade}" />
+            <polygon points="64,55 108,71 108,84 64,72" fill="${darkFill}" />
+            <polygon points="54,81 64,78 64,96 54,96" fill="${darkShade}" />
+            <polygon points="64,78 108,88 108,96 64,96" fill="${darkFill}" />
+          </svg>
+          <div style="display:flex;flex-direction:column;line-height:1;">
+            <div class="font-chakra font-bold tracking-tight ${cfg.text}">
+              <span style="color:${textMain}">Theo</span><span style="color:#FF5A00">Construct</span>
+            </div>
+            ${showSub ? `<span class="font-jakarta font-semibold uppercase tracking-[0.16em] ${cfg.sub}" style="color:${subColor};margin-top:3px;">MATERIALE DE CONSTRUCȚII • IZOLAȚII</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Generates a realistic 3D-shaded TheoConstruct paper bag SVG for each VT product
+     */
+    function renderProductBagSVG(code, title, weight, accent) {
+      const bandColor = accent === 'dark' ? '#181A1F' : '#FF5A00';
+      const subBand = accent === 'dark' ? '#FF5A00' : '#181A1F';
+      return `
+        <svg viewBox="0 0 110 148" class="w-full h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ground Shadow -->
+          <ellipse cx="56" cy="142" rx="42" ry="4.5" fill="#181A1F" fill-opacity="0.16" />
+          <!-- Side Gusset (3D Depth) -->
+          <path d="M12 16 L24 10 L24 134 L12 128 Z" fill="#D1D5DB" stroke="#181A1F" stroke-width="1.4" />
+          <!-- Main Paper Bag Body -->
+          <rect x="24" y="10" width="74" height="124" rx="2" fill="#FFFFFF" stroke="#181A1F" stroke-width="1.6" />
+          <!-- Top Fold & Stitch -->
+          <rect x="24" y="10" width="74" height="11" fill="#F4F5F7" stroke="#181A1F" stroke-width="1.2" />
+          <line x1="28" y1="15" x2="94" y2="15" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 2" />
+          <!-- Top Brand Strip -->
+          <rect x="25" y="24" width="72" height="14" fill="#181A1F" />
+          <text x="61" y="34" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="8.2" text-anchor="middle">Theo<tspan fill="#FF5A00">Construct</tspan></text>
+          <!-- Diagonal Industrial Accent -->
+          <polygon points="25,42 97,42 97,48 25,52" fill="${bandColor}" />
+          <!-- Product Code -->
+          <text x="61" y="75" fill="#181A1F" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="18" text-anchor="middle">${code}</text>
+          <!-- Product Subtitle -->
+          <text x="61" y="88" fill="#374151" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="5.6" text-anchor="middle">${title}</text>
+          <!-- Lower Stripe -->
+          <rect x="25" y="98" width="72" height="5" fill="${subBand}" />
+          <!-- Weight Badge -->
+          <rect x="38" y="109" width="46" height="15" rx="1" fill="${bandColor}" />
+          <text x="61" y="119.5" fill="#FFFFFF" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="9" text-anchor="middle">${weight}</text>
+          <!-- Subtle Paper Highlight -->
+          <rect x="25" y="11" width="6" height="122" fill="#FFFFFF" fill-opacity="0.35" />
+        </svg>
+      `;
+    }
+
+    // Hydrate all SVG slots on load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.logo-slot').forEach((el) => {
+        el.innerHTML = renderTheoConstructLogo(
+          el.dataset.size,
+          el.dataset.dark === 'true',
+          el.dataset.sub === 'true'
+        );
+      });
+
+      document.querySelectorAll('.bag-slot').forEach((el) => {
+        el.innerHTML = renderProductBagSVG(
+          el.dataset.code,
+          el.dataset.title,
+          el.dataset.weight,
+          el.dataset.accent
+        );
+      });
+
+      // Print / Export PDF Button
+      document.getElementById('printPdfBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Toggle Contact Editor Popover
+      const popover = document.getElementById('contactPopover');
+      document.getElementById('toggleContactBtn').addEventListener('click', () => {
+        popover.classList.toggle('hidden');
+      });
+      document.getElementById('closeContactBtn').addEventListener('click', () => {
+        popover.classList.add('hidden');
+      });
+
+      // Live Update Page 8 Contact Fields
+      const bindings = [
+        { input: 'inputPhone', display: 'displayPhone', fallback: '[TELEFON]' },
+        { input: 'inputEmail', display: 'displayEmail', fallback: '[EMAIL]' },
+        { input: 'inputWebsite', display: 'displayWebsite', fallback: '[WEBSITE]' },
+        { input: 'inputAddress', display: 'displayAddress', fallback: '[ADRESĂ DEPOZIT]' }
+      ];
+
+      bindings.forEach(({ input, display, fallback }) => {
+        const inpEl = document.getElementById(input);
+        const dispEl = document.getElementById(display);
+        inpEl.addEventListener('input', () => {
+          dispEl.textContent = inpEl.value.trim() || fallback;
+        });
+      });
+
+      // Local Cover Photo Upload
+      document.getElementById('coverPhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const coverBg = document.getElementById('coverBgLayer');
+          coverBg.style.backgroundImage = `url('${ev.target.result}')`;
+          coverBg.style.opacity = '0.32';
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
